@@ -1,0 +1,41 @@
+[
+  {
+    "K": "my-hexdiff",
+    "Src": "winget",
+    "Cat": "Custom",
+    "N": "ExampleTool (winget id)",
+    "D": "Any winget package id; K is the id",
+    "Def": false
+  },
+  {
+    "K": "my-github-tool",
+    "Src": "github",
+    "Cat": "Custom",
+    "N": "My GitHub release tool",
+    "D": "Latest release asset matching the pattern is unpacked to C:\\Tools\\<Folder>",
+    "Repo": "owner/name",
+    "Asset": "tool-*-win64.zip",
+    "Folder": "my-github-tool",
+    "Def": false
+  },
+  {
+    "K": "my-direct-tool",
+    "Src": "direct",
+    "Cat": "Custom",
+    "N": "My vendor download",
+    "D": "https only; Magic PK checks that the file really is a zip",
+    "Urls": ["https://example.com/tool.zip"],
+    "Kind": "zip",
+    "Magic": "PK",
+    "Def": false
+  },
+  {
+    "K": "my-pip-group",
+    "Src": "pip",
+    "Cat": "Custom",
+    "N": "Extra Python packages",
+    "D": "Installed with the Python 3.13 that MARE-Box sets up",
+    "Pip": ["networkx", "pyelftools"],
+    "Def": false
+  }
+]

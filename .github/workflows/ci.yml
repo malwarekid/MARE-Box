@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  lint-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $r = Invoke-ScriptAnalyzer -Path MARE-Box.ps1 -Settings PSScriptAnalyzerSettings.psd1
+          $r | Format-Table RuleName, Severity, Line, Message -AutoSize
+          if ($r | Where-Object Severity -eq 'Error') { exit 1 }
+      - name: Pester
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.5 -Force -Scope CurrentUser -SkipPublisherCheck
+          Invoke-Pester tests -CI
+      - name: Parse under Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $e = $null; [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD\MARE-Box.ps1", [ref]$null, [ref]$e)
+          if ($e) { $e | Out-String; exit 1 }
+      - name: Dry run (checks every winget id and URL, installs nothing)
+        shell: powershell
+        continue-on-error: true
+        run: .\MARE-Box.ps1 -DryRun -NoGui -NoPause -Profile Full -LogPath dryrun.log
